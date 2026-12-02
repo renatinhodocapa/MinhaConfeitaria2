@@ -7,6 +7,7 @@ from .forms import BoloForm
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.contrib.auth.forms import UserCreationForm
+from django.db.models import Q
 
 def pagina_inicial(request):
     return render(request, 'catalogo/index.html')
