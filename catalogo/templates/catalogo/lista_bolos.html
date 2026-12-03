@@ -10,10 +10,10 @@
     <div class="container">
         <h1>Nossos deliciosos Bolos</h1>
 
-        <form method="GET" action="{% url 'catalogo:bolo_lista' %}" style="margin-bottom: 20px;">
+        <form method="GET" action="{% url 'catalogo:pesquisa_bolos' %}" style="margin-bottom: 20px;">
             <input type="text" name="q" placeholder="Buscar por nome ou sabor..." value="{{ request.GET.q|default:'' }}" style="padding: 8px; width: 60%;">
             <button type="submit" class="btn">Pesquisar</button>
-            <a href="{% url 'catalogo:bolo_lista' %}">Limpar Busca</a>
+            <a href="{% url 'catalogo:pesquisa_bolos' %}">Limpar Busca</a>
         </form>
         
         <a href="{% url 'catalogo:home' %}" class="btn">Voltar para a Home</a>
@@ -37,6 +37,20 @@
                     </li>
                 {% endfor %}
             </ul>
+
+            <div style="margin-top: 20px; text-align: center;">
+                {% if page_obj.has_previous %}
+                    <a href="?page={{ page_obj.previous_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}">« Anterior</a>
+                {% endif %}
+                <span style="margin: 0 15px; font-weight: bold;">
+                    Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}
+                </span>
+
+                {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}">Próxima »</a>
+                {% endif %}
+            </div>
+
         {% else %}
             <p>Nenhum bolo cadastrado.</p>
         {% endif %}

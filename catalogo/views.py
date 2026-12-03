@@ -12,14 +12,25 @@ from django.db.models import Q
 def pagina_inicial(request):
     return render(request, 'catalogo/index.html')
 
+def pesquisa_bolos(request):
+    bolos = Bolo.objects.filter(user=request.user).order_by('nome')
+    query = request.GET.get('q')
+    if query:
+        bolos = bolos.filter(
+            Q(nome__icontains=query) | Q(sabor__icontains=query)
+        )
+    return render(request, 'catalogo/pesquisa_bolos.html', {'bolos': bolos, 'query': query})
 def lista_bolos(request):
-    #Busca todos os bolos no banco de dados
+
     bolos = Bolo.objects.all()
-    #Devolve a pagina de listagem de bolos
-    #Com o dicionario bolos
-    return render(request,
-                  'catalogo/lista_bolos.html',
-                  {'bolos' : bolos})
+
+    paginator = Paginator(bolos, 3)
+
+    page_number = request.GET.get('page')
+
+    page_obj = paginator.get_page(page_number)
+
+    return render(request, 'catalogo/lista_bolos.html', {'page_obj' : page_obj})
 
 @login_required()
 def novo_bolo(request):
@@ -67,22 +78,6 @@ def apagar_bolo(request, pk):
         return redirect('catalogo:lista_bolos')
 
     return render(request, 'catalogo/bolo_confirmar_exclusao.html', {'bolo': bolo})
-
-def bolo_lista(request):
-    bolos = Bolo.objects.filter(user=request.user).order_by('nome')
-    query = request.GET.get('q')
-    if query:
-        bolos = bolos.filter(
-            Q(nome__icontains=query) | Q(sabor__icontains=query)
-        )
-
-    paginator = Paginator(lista_bolos, 3)
-
-    page_number = request.GET.get('page')
-
-    page_obj = paginator.get_page(page_number)
-
-    return render(request, 'catalogo/lista_bolos.html', {'page_obj': page_obj})
 
 def register_user(request):
     if request.method == 'POST':
