@@ -85,3 +85,14 @@ li {
     display: flex;
     gap: 10px;
 }
+
+.saudacao {
+    font-size: 0.95rem;
+    color: #333;
+}
+
+.link-funcionario {
+    font-size: 0.85rem;
+    color: #777;
+    text-decoration: none;
+}

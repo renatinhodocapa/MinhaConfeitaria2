@@ -12,7 +12,13 @@
     <ul>
         <li><a href="{% url 'catalogo:lista_bolos' %}">Nossos Bolos</a></li>
         {% if user.is_authenticated %}
-        <li><a href="{% url 'catalogo:novo_bolo' %}">Novo Bolo</a></li>
+            <span class="saudacao">Olá, <strong>{{ user.username }}</strong>!</span>
+            <li><a href="{% url 'catalogo:novo_bolo' %}">Novo Bolo</a></li>
+
+        {% else %}
+            <a href="{% url 'login' %}" class="link-funcionario">
+                Área do Funcionário (Entrar)
+            </a>
         {% endif %}
     </ul>
 </body>
