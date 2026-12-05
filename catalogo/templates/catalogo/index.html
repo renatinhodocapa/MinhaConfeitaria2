@@ -14,7 +14,12 @@
         {% if user.is_authenticated %}
             <span class="saudacao">Olá, <strong>{{ user.username }}</strong>!</span>
             <li><a href="{% url 'catalogo:novo_bolo' %}">Novo Bolo</a></li>
-
+            <li>
+                <form action="{% url 'logout' %}" method="post" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-sair">Sair</button>
+                </form>
+            </li>
         {% else %}
             <a href="{% url 'login' %}" class="link-funcionario">
                 Área do Funcionário (Entrar)
